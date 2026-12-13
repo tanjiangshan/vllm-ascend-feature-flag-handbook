@@ -22,7 +22,7 @@ docs/flags.json            # 机器可读导出（自动生成，勿手改）
 docs/engine-args.json      # 引擎参数机器可读导出（自动生成）
 docs/javascripts/          # 站点脚本（搜索框前导 `--` 清理）
 mkdocs.yml                 # MkDocs Material + mkdocs-static-i18n（zh 默认，en 次语言）
-.github/workflows/         # ci.yml（生成+审计+strict 构建）+ deploy.yml（main 分支发布 Pages）
+.github/workflows/         # ci.yml（生成+审计+strict 构建）+ deploy.yml（main 分支发布 Pages）+ upstream-watch.yml（定时上游漂移巡检）
 ```
 
 ## 构建与验证
@@ -68,6 +68,13 @@ CI 会依次跑：生成脚本 → 溯源审计 → `git diff --exit-code`（检
 
 1. `git init` + 首次推送 main 分支；仓库 Settings → Pages 选 **GitHub Actions**。
 2. 新版本发布后在 `data/flags/*.yaml` 更新 `version_support` 并复核版本矩阵。
+
+## 发布与上游同步
+
+- **发布自动**：push 到 `main` 即触发 `deploy.yml` 构建并发布 Pages；内容仍是仓库内 YAML 快照，不自动跟随上游。
+- **漂移发现自动**：`upstream-watch.yml` 每周一、周四 09:00（北京时间）跑一次溯源审计（也可手动 `workflow_dispatch` 触发）。失败时自动开/评论标题以「上游漂移」开头的 issue（附完整日志与修复提示），修复后下一次审计通过会自动关闭该 issue。
+- **修复始终人工**：`audit_engine_args.py` 的失败信息已带「修复提示 + 修改位置」（文档中该参数当前的取值、或该参数已从文档消失）。上游改动需人工判断是改名、移除还是版本差异，**不做自动改数据**——与本站零编造铁律一致。
+- 注意：GitHub 会在仓库连续 60 天无活动时暂停定时工作流，需到 Actions 页手动恢复；长期无人提交时巡检会停，这是平台限制。
 
 ## 已知注意事项
 

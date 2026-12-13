@@ -87,7 +87,11 @@ def audit_engine_args() -> tuple[int, int, list[str]]:
         arg = e["arg"]
         checked += 1
         if arg not in cli_args:
-            failures.append(f"engine-arg '{arg}': not found in vLLM CLI definitions")
+            failures.append(
+                f"engine-arg '{arg}': not found in vLLM CLI definitions\n"
+                f"      → 修复提示: 上游可能已改名或移除该参数；核实后更新 "
+                f"data/engine-args.yaml（必要时同步 flags 的 version_support 并标注适用版本）"
+            )
 
         # examples: value must appear next to the arg in the cited file
         for ex in e.get("examples", []):
@@ -118,9 +122,20 @@ def audit_engine_args() -> tuple[int, int, list[str]]:
             stripped = [v.strip("'\"") for v in extracted]
             if not any(v == value or v.startswith(value) or value.startswith(v) and len(v) >= 4
                        for v in stripped):
+                # 直接给出修复线索：文档里该参数现在的取值，或该参数已从文档消失
+                if stripped:
+                    hint = f"文档中 --{arg} 当前的取值: {stripped[:4]}"
+                else:
+                    hint = (
+                        f"该文档中已找不到 --{arg}（参数被移除或示例被重写；"
+                        f"需更换 examples.source，或在数据中标注仅适用于旧版本）"
+                    )
                 failures.append(
                     f"engine-arg '{arg}': example value {value!r} not found next to "
-                    f"--{arg} in {src}"
+                    f"--{arg} in {src}\n"
+                    f"      → 修复提示: {hint}\n"
+                    f"      → 修改位置: data/engine-args.yaml → args[arg={arg}].examples"
+                    f"（source={src} 对应的那条）的 value"
                 )
     return checked, len(entries), failures
 

@@ -324,11 +324,6 @@
     "doc_count": 5,
     "examples": [
       {
-        "value": "128",
-        "source": "https://docs.vllm.ai/projects/ascend/en/latest/user_guide/feature_guide/context_parallel.html",
-        "note": "from user_guide/feature_guide/context_parallel.md"
-      },
-      {
         "value": "1536",
         "source": "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Kimi-K3.1-Pro.html",
         "note": "from tutorials/models/Kimi-K3.1-Pro.md"
@@ -2102,7 +2097,7 @@
     "doc_count": 47,
     "examples": [
       {
-        "value": "12",
+        "value": "32",
         "source": "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Kimi-K3.1-Pro.html",
         "note": "from tutorials/models/Kimi-K3.1-Pro.md"
       },

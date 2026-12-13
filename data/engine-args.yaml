@@ -246,9 +246,6 @@ args:
     en: KV cache interleave size in CP mode. Tuning knob; default 1 usually suffices.
   doc_count: 5
   examples:
-  - value: '128'
-    source: https://docs.vllm.ai/projects/ascend/en/latest/user_guide/feature_guide/context_parallel.html
-    note: from user_guide/feature_guide/context_parallel.md
   - value: '1536'
     source: https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Kimi-K3.1-Pro.html
     note: from tutorials/models/Kimi-K3.1-Pro.md
@@ -1504,7 +1501,7 @@ args:
     en: Max sequences per iteration (concurrency cap). Default None (auto); official tutorials use 12–128, trade off memory vs latency.
   doc_count: 47
   examples:
-  - value: '12'
+  - value: '32'
     source: https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Kimi-K3.1-Pro.html
     note: from tutorials/models/Kimi-K3.1-Pro.md
   - value: '128'
